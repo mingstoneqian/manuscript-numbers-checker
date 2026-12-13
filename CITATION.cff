@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Manuscript Numbers Checker"
+version: 0.1.0
+date-released: 2026-12-13
+license: MIT
+authors:
+  - family-names: Aisin
+    given-names: Ikken
+    orcid: "https://orcid.org/0000-0002-7446-265X"
+repository-code: "https://github.com/mingstoneqian/manuscript-numbers-checker"

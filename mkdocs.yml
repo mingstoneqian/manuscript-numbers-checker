@@ -1,0 +1,6 @@
+site_name: Manuscript Numbers Checker
+repo_url: https://github.com/mingstoneqian/manuscript-numbers-checker
+theme:
+  name: material
+nav:
+  - Home: index.md

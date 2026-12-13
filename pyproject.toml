@@ -1,0 +1,25 @@
+[build-system]
+requires=["setuptools>=68","wheel"]
+build-backend="setuptools.build_meta"
+[project]
+name="manuscript-numbers-checker"
+version="0.1.0"
+description="Audit manuscript numbers against source CSV/JSON: percentages, CIs, totals, stale values, abstract/body/table consistency"
+readme="README.md"
+requires-python=">=3.10"
+license={text="MIT"}
+authors=[{name="Ikken Aisin"}]
+keywords=["manuscript","systematic-review","meta-analysis","reporting","audit"]
+dependencies=[]
+[project.optional-dependencies]
+dev=["pytest>=8","build>=1"]
+[project.scripts]
+manuscript-numbers-checker="manuscript_numbers.cli:main"
+[project.urls]
+Homepage="https://github.com/mingstoneqian/manuscript-numbers-checker"
+Repository="https://github.com/mingstoneqian/manuscript-numbers-checker"
+Issues="https://github.com/mingstoneqian/manuscript-numbers-checker/issues"
+[tool.setuptools.packages.find]
+where=["src"]
+[tool.pytest.ini_options]
+testpaths=["tests"]
