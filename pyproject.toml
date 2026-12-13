@@ -3,7 +3,7 @@ requires=["setuptools>=68","wheel"]
 build-backend="setuptools.build_meta"
 [project]
 name="manuscript-numbers-checker"
-version="0.1.0"
+version="0.1.1"
 description="Audit manuscript numbers against source CSV/JSON: percentages, CIs, totals, stale values, abstract/body/table consistency"
 readme="README.md"
 requires-python=">=3.10"
