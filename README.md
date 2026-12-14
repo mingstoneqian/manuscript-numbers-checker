@@ -1,5 +1,7 @@
 # Manuscript Numbers Checker
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25169217.svg)](https://doi.org/10.5281/zenodo.25169217)
+
 A small, dependency-free CLI that audits the numbers in a manuscript
 (Markdown, plain text, or DOCX) against your source data, so a stale or
 mistyped value is caught before submission instead of by a reviewer.
