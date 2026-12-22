@@ -15,6 +15,8 @@ mistyped value is caught before submission instead of by a reviewer.
 - **Source values** — each value in a source CSV/JSON (your locked results
   file) appears in the manuscript at a correct rounding.
 - **Totals and subtotals** — parts sum to the stated total.
+- **Markdown table totals** — check explicitly labelled row and column sums
+  without needing a source file.
 - **Stale values** — a list of superseded values/phrases that must no
   longer appear anywhere.
 - **Abstract / body / table consistency** — numbers in the abstract that
@@ -69,6 +71,24 @@ Try the synthetic example:
 manuscript-numbers-checker audit examples/manuscript.md \
   --source examples/source_values.json --stale examples/stale_values.txt
 ```
+
+### Markdown table sums
+
+In `.md` and `.markdown` files, a simple pipe table can declare a `Total` or
+`Sum` as its last column, final row, or both. The first column holds labels.
+For example:
+
+| Item | Blue | Red | Total |
+|---|---:|---:|---:|
+| Pens | 2 | 3 | 5 |
+| Notebooks | 1 | 4 | 5 |
+| Total | 3 | 7 | 10 |
+
+The checker adds the printed values as exact decimals and reports discrepancies
+at the row with the stated total. It skips any sum with a blank or nonnumeric
+operand (including percentages and ranges), and ignores fenced code and tables
+with uneven rows or escaped pipe separators. It does not infer a total from an
+unlabelled row or column.
 
 ## Limitations
 

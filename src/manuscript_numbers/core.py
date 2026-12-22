@@ -10,6 +10,8 @@ from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from xml.etree import ElementTree
 
+from ._markdown_tables import check_markdown_tables
+
 NUMBER_RE = re.compile(r"(?<![\w.])-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![\w.])-?\d+(?:\.\d+)?")
 # 19/102 (18.6%)  |  19 of 102 (18.6%)
 PCT_RE = re.compile(
@@ -267,6 +269,8 @@ def audit(manuscript_path, source_path=None, stale_path=None, abs_tol=0.0, rel_t
     report = Report(source=str(manuscript_path))
     check_percentages(text, report, abs_tol=pct_tol)
     check_cis(text, report, log_scale=log_scale)
+    if Path(manuscript_path).suffix.lower() in {".md", ".markdown"}:
+        check_markdown_tables(text, report)
     source = {"values": {}, "totals": [], "stale": []}
     if source_path:
         source = load_source(source_path)
